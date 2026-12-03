@@ -1,0 +1,394 @@
+{
+  "_id": "11111111-1111-4111-8111-111111111111",
+  "colName": "ControlLabs API - Sesion 4",
+  "created": "2026-12-03T00:00:00.000Z",
+  "sortNum": 10000,
+  "folders": [
+    {
+      "_id": "22222222-2222-4222-8222-222222222222",
+      "name": "Sistema",
+      "containerId": "",
+      "created": "2026-12-03T00:00:00.000Z",
+      "sortNum": 10000
+    },
+    {
+      "_id": "33333333-3333-4333-8333-333333333333",
+      "name": "Prestamos",
+      "containerId": "",
+      "created": "2026-12-03T00:00:00.000Z",
+      "sortNum": 20000
+    },
+    {
+      "_id": "55555555-5555-4555-8555-555555555555",
+      "name": "Modulos placeholder (501 esperado)",
+      "containerId": "",
+      "created": "2026-12-03T00:00:00.000Z",
+      "sortNum": 30000
+    }
+  ],
+  "requests": [
+    {
+      "_id": "44444444-4444-4444-8444-000000000001",
+      "colId": "11111111-1111-4111-8111-111111111111",
+      "containerId": "22222222-2222-4222-8222-222222222222",
+      "name": "1. Health",
+      "url": "http://localhost:5000/api/v1/health",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-12-03T00:00:00.000Z",
+      "modified": "2026-12-03T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" },
+        { "type": "json-query", "custom": "json.status", "action": "equal", "value": "success" }
+      ]
+    },
+    {
+      "_id": "44444444-4444-4444-8444-000000000002",
+      "colId": "11111111-1111-4111-8111-111111111111",
+      "containerId": "22222222-2222-4222-8222-222222222222",
+      "name": "2. Ruta no encontrada (404)",
+      "url": "http://localhost:5000/api/v1/ruta-inexistente",
+      "method": "GET",
+      "sortNum": 20000,
+      "created": "2026-12-03T00:00:00.000Z",
+      "modified": "2026-12-03T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "404" }
+      ]
+    },
+    {
+      "_id": "44444444-4444-4444-8444-000000000003",
+      "colId": "11111111-1111-4111-8111-111111111111",
+      "containerId": "22222222-2222-4222-8222-222222222222",
+      "name": "3. Error interno controlado (500)",
+      "url": "http://localhost:5000/__test/error",
+      "method": "GET",
+      "sortNum": 30000,
+      "created": "2026-12-03T00:00:00.000Z",
+      "modified": "2026-12-03T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "500" }
+      ]
+    },
+    {
+      "_id": "44444444-4444-4444-8444-000000000004",
+      "colId": "11111111-1111-4111-8111-111111111111",
+      "containerId": "33333333-3333-4333-8333-333333333333",
+      "name": "4. Crear prestamo valido (201)",
+      "url": "http://localhost:5000/api/v1/loans",
+      "method": "POST",
+      "sortNum": 10000,
+      "created": "2026-12-03T00:00:00.000Z",
+      "modified": "2026-12-03T00:00:00.000Z",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"roomId\": \"{{roomId}}\",\n  \"instructorId\": \"{{instructorId}}\",\n  \"guardaId\": \"{{guardaId}}\",\n  \"numeroPc\": 3\n}",
+        "form": []
+      },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "201" },
+        { "type": "json-query", "custom": "json.success", "action": "equal", "value": "true" },
+        { "type": "json-query", "custom": "json.data.estado", "action": "equal", "value": "PENDIENTE_APROBACION" },
+        { "type": "set-env-var", "custom": "json.data.id", "action": "setto", "value": "{{loanId}}" }
+      ]
+    },
+    {
+      "_id": "44444444-4444-4444-8444-000000000005",
+      "colId": "11111111-1111-4111-8111-111111111111",
+      "containerId": "33333333-3333-4333-8333-333333333333",
+      "name": "5. Listar prestamos (200)",
+      "url": "http://localhost:5000/api/v1/loans/search",
+      "method": "GET",
+      "sortNum": 20000,
+      "created": "2026-12-03T00:00:00.000Z",
+      "modified": "2026-12-03T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" },
+        { "type": "json-query", "custom": "json.success", "action": "equal", "value": "true" },
+        { "type": "json-query", "custom": "json.data", "action": "istype", "value": "array" }
+      ]
+    },
+    {
+      "_id": "44444444-4444-4444-8444-000000000006",
+      "colId": "11111111-1111-4111-8111-111111111111",
+      "containerId": "33333333-3333-4333-8333-333333333333",
+      "name": "6. Buscar por roomId (200)",
+      "url": "http://localhost:5000/api/v1/loans/search?roomId={{roomId}}",
+      "method": "GET",
+      "sortNum": 30000,
+      "created": "2026-12-03T00:00:00.000Z",
+      "modified": "2026-12-03T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" },
+        { "type": "json-query", "custom": "json.success", "action": "equal", "value": "true" }
+      ]
+    },
+    {
+      "_id": "44444444-4444-4444-8444-000000000007",
+      "colId": "11111111-1111-4111-8111-111111111111",
+      "containerId": "33333333-3333-4333-8333-333333333333",
+      "name": "7. Buscar con roomId invalido (400)",
+      "url": "http://localhost:5000/api/v1/loans/search?roomId=no-es-un-uuid",
+      "method": "GET",
+      "sortNum": 40000,
+      "created": "2026-12-03T00:00:00.000Z",
+      "modified": "2026-12-03T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "400" },
+        { "type": "json-query", "custom": "json.code", "action": "equal", "value": "VALIDATION_ERROR" }
+      ]
+    },
+    {
+      "_id": "44444444-4444-4444-8444-000000000008",
+      "colId": "11111111-1111-4111-8111-111111111111",
+      "containerId": "33333333-3333-4333-8333-333333333333",
+      "name": "8. Detalle del prestamo (200)",
+      "url": "http://localhost:5000/api/v1/loans/{{loanId}}",
+      "method": "GET",
+      "sortNum": 50000,
+      "created": "2026-12-03T00:00:00.000Z",
+      "modified": "2026-12-03T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" },
+        { "type": "json-query", "custom": "json.data.id", "action": "istype", "value": "number" },
+        { "type": "json-query", "custom": "json.data.estado", "action": "equal", "value": "PENDIENTE_APROBACION" }
+      ]
+    },
+    {
+      "_id": "44444444-4444-4444-8444-000000000009",
+      "colId": "11111111-1111-4111-8111-111111111111",
+      "containerId": "33333333-3333-4333-8333-333333333333",
+      "name": "9. Aceptar prestamo (200)",
+      "url": "http://localhost:5000/api/v1/loans/{{loanId}}/accept",
+      "method": "PUT",
+      "sortNum": 60000,
+      "created": "2026-12-03T00:00:00.000Z",
+      "modified": "2026-12-03T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" },
+        { "type": "json-query", "custom": "json.data.estado", "action": "equal", "value": "APROBADO_Y_FIRMADO" },
+        { "type": "json-query", "custom": "json.data.acceptedAt", "action": "istype", "value": "string" }
+      ]
+    },
+    {
+      "_id": "44444444-4444-4444-8444-000000000010",
+      "colId": "11111111-1111-4111-8111-111111111111",
+      "containerId": "33333333-3333-4333-8333-333333333333",
+      "name": "10. Aceptar de nuevo (409)",
+      "url": "http://localhost:5000/api/v1/loans/{{loanId}}/accept",
+      "method": "PUT",
+      "sortNum": 70000,
+      "created": "2026-12-03T00:00:00.000Z",
+      "modified": "2026-12-03T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "409" },
+        { "type": "json-query", "custom": "json.code", "action": "equal", "value": "CONFLICT" }
+      ]
+    },
+    {
+      "_id": "44444444-4444-4444-8444-000000000011",
+      "colId": "11111111-1111-4111-8111-111111111111",
+      "containerId": "33333333-3333-4333-8333-333333333333",
+      "name": "11. Detalle inexistente (404)",
+      "url": "http://localhost:5000/api/v1/loans/999999",
+      "method": "GET",
+      "sortNum": 80000,
+      "created": "2026-12-03T00:00:00.000Z",
+      "modified": "2026-12-03T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "404" },
+        { "type": "json-query", "custom": "json.code", "action": "equal", "value": "NOT_FOUND" }
+      ]
+    },
+    {
+      "_id": "44444444-4444-4444-8444-000000000012",
+      "colId": "11111111-1111-4111-8111-111111111111",
+      "containerId": "33333333-3333-4333-8333-333333333333",
+      "name": "12. Crear con numeroPc 0 (400)",
+      "url": "http://localhost:5000/api/v1/loans",
+      "method": "POST",
+      "sortNum": 90000,
+      "created": "2026-12-03T00:00:00.000Z",
+      "modified": "2026-12-03T00:00:00.000Z",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"roomId\": \"{{roomId}}\",\n  \"instructorId\": \"{{instructorId}}\",\n  \"guardaId\": \"{{guardaId}}\",\n  \"numeroPc\": 0\n}",
+        "form": []
+      },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "400" },
+        { "type": "json-query", "custom": "json.code", "action": "equal", "value": "VALIDATION_ERROR" }
+      ]
+    },
+    {
+      "_id": "44444444-4444-4444-8444-000000000013",
+      "colId": "11111111-1111-4111-8111-111111111111",
+      "containerId": "33333333-3333-4333-8333-333333333333",
+      "name": "13. Crear con body invalido (400)",
+      "url": "http://localhost:5000/api/v1/loans",
+      "method": "POST",
+      "sortNum": 100000,
+      "created": "2026-12-03T00:00:00.000Z",
+      "modified": "2026-12-03T00:00:00.000Z",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"roomId\": \"no-es-uuid\",\n  \"instructorId\": \"{{instructorId}}\",\n  \"guardaId\": \"{{guardaId}}\",\n  \"numeroPc\": 3,\n  \"campoExtra\": true\n}",
+        "form": []
+      },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "400" }
+      ]
+    },
+    {
+      "_id": "44444444-4444-4444-8444-000000000014",
+      "colId": "11111111-1111-4111-8111-111111111111",
+      "containerId": "33333333-3333-4333-8333-333333333333",
+      "name": "14. Detalle con id invalido (400)",
+      "url": "http://localhost:5000/api/v1/loans/abc",
+      "method": "GET",
+      "sortNum": 110000,
+      "created": "2026-12-03T00:00:00.000Z",
+      "modified": "2026-12-03T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "400" },
+        { "type": "json-query", "custom": "json.code", "action": "equal", "value": "VALIDATION_ERROR" }
+      ]
+    },
+    {
+      "_id": "44444444-4444-4444-8444-000000000015",
+      "colId": "11111111-1111-4111-8111-111111111111",
+      "containerId": "33333333-3333-4333-8333-333333333333",
+      "name": "15. Aceptar con id invalido (400)",
+      "url": "http://localhost:5000/api/v1/loans/abc/accept",
+      "method": "PUT",
+      "sortNum": 120000,
+      "created": "2026-12-03T00:00:00.000Z",
+      "modified": "2026-12-03T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "400" },
+        { "type": "json-query", "custom": "json.code", "action": "equal", "value": "VALIDATION_ERROR" }
+      ]
+    },
+    {
+      "_id": "44444444-4444-4444-8444-000000000016",
+      "colId": "11111111-1111-4111-8111-111111111111",
+      "containerId": "33333333-3333-4333-8333-333333333333",
+      "name": "16. JSON malformado (400)",
+      "url": "http://localhost:5000/api/v1/loans",
+      "method": "POST",
+      "sortNum": 130000,
+      "created": "2026-12-03T00:00:00.000Z",
+      "modified": "2026-12-03T00:00:00.000Z",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"roomId\": \"a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11\",\n  \"instructorId\":",
+        "form": []
+      },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "400" }
+      ]
+    },
+    {
+      "_id": "44444444-4444-4444-8444-000000000017",
+      "colId": "11111111-1111-4111-8111-111111111111",
+      "containerId": "55555555-5555-4555-8555-555555555555",
+      "name": "17. GET environments placeholder (501)",
+      "url": "http://localhost:5000/api/v1/environments",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-12-03T00:00:00.000Z",
+      "modified": "2026-12-03T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "501" }
+      ]
+    },
+    {
+      "_id": "44444444-4444-4444-8444-000000000018",
+      "colId": "11111111-1111-4111-8111-111111111111",
+      "containerId": "55555555-5555-4555-8555-555555555555",
+      "name": "18. POST equipment placeholder (501)",
+      "url": "http://localhost:5000/api/v1/equipment",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-12-03T00:00:00.000Z",
+      "modified": "2026-12-03T00:00:00.000Z",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\"nombre\":\"PC Lab\",\"marca\":\"HP\",\"serial\":\"SN-001\",\"ambienteId\":1,\"estadoOperativo\":\"disponible\"}",
+        "form": []
+      },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "501" }
+      ]
+    },
+    {
+      "_id": "44444444-4444-4444-8444-000000000019",
+      "colId": "11111111-1111-4111-8111-111111111111",
+      "containerId": "55555555-5555-4555-8555-555555555555",
+      "name": "19. POST users placeholder (501)",
+      "url": "http://localhost:5000/api/v1/users",
+      "method": "POST",
+      "sortNum": 30000,
+      "created": "2026-12-03T00:00:00.000Z",
+      "modified": "2026-12-03T00:00:00.000Z",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\"nombre\":\"Ana\",\"correo\":\"ana@example.com\",\"documento\":\"123456\",\"rol\":\"estudiante\",\"contrasena\":\"password123\"}",
+        "form": []
+      },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "501" }
+      ]
+    }
+  ]
+}
