@@ -1,0 +1,26 @@
+{
+    "_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "name": "Local",
+    "default": true,
+    "sortNum": 0,
+    "created": "2026-12-03T00:00:00.000Z",
+    "modified": "2026-12-03T00:00:00.000Z",
+    "data": [
+        {
+            "name": "roomId",
+            "value": "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11"
+        },
+        {
+            "name": "instructorId",
+            "value": "c2eebc99-9c0b-4ef8-bb6d-6bb9bd380c33"
+        },
+        {
+            "name": "guardaId",
+            "value": "b1eebc99-9c0b-4ef8-bb6d-6bb9bd380b22"
+        },
+        {
+            "name": "loanId",
+            "value": "1"
+        }
+    ]
+}
