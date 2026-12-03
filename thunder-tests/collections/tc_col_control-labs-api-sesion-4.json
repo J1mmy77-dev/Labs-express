@@ -168,7 +168,7 @@
       "params": [],
       "tests": [
         { "type": "res-code", "custom": "", "action": "equal", "value": "200" },
-        { "type": "json-query", "custom": "json.data.id", "action": "istype", "value": "number" },
+        { "type": "json-query", "custom": "json.data.id", "action": "istype", "value": "string" },
         { "type": "json-query", "custom": "json.data.estado", "action": "equal", "value": "PENDIENTE_APROBACION" }
       ]
     },
